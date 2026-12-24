@@ -5,9 +5,14 @@
 #import <React/RCTUIManager.h>
 #import <React/RCTView.h>
 
+#if TARGET_OS_OSX
+// В react-native-macos нет UIView: виды там — NSView
+#define UIView NSView
+#endif
+
 #import <WebRTC/RTCMediaStream.h>
 #if TARGET_OS_OSX
-#import <WebRTC/RTCMTLNSVideoView.h>
+#import "RTCNSFrameView.h"
 #else
 #import <WebRTC/RTCMTLVideoView.h>
 #endif
@@ -48,7 +53,7 @@
  * The {@link RRTCVideoRenderer} which implements the actual rendering.
  */
 #if TARGET_OS_OSX
-@property(nonatomic, readonly) RTCMTLNSVideoView *videoView;
+@property(nonatomic, readonly) RTCNSFrameView *videoView;
 #else
 @property(nonatomic, readonly) RTCMTLVideoView *videoView;
 #endif
@@ -109,8 +114,8 @@
 - (instancetype)initWithFrame:(CGRect)frame {
     if (self = [super initWithFrame:frame]) {
 #if TARGET_OS_OSX
-        RTCMTLNSVideoView *subview = [[RTCMTLNSVideoView alloc] initWithFrame:CGRectZero];
-        subview.wantsLayer = true;
+        RTCNSFrameView *subview = [[RTCNSFrameView alloc] initWithFrame:CGRectZero];
+        subview.fill = YES;
         _videoView = subview;
 #else
         RTCMTLVideoView *subview = [[RTCMTLVideoView alloc] initWithFrame:CGRectZero];
@@ -147,7 +152,11 @@
     if (_mirror != mirror) {
         _mirror = mirror;
 
+#if TARGET_OS_OSX
+        self.videoView.mirror = mirror;
+#else
         self.videoView.transform = mirror ? CGAffineTransformMakeScale(-1.0, 1.0) : CGAffineTransformIdentity;
+#endif
     }
 }
 
@@ -222,7 +231,9 @@
     if (_objectFit != fit) {
         _objectFit = fit;
 
-#if !TARGET_OS_OSX
+#if TARGET_OS_OSX
+        self.videoView.fill = fit == RTCVideoViewObjectFitCover;
+#else
         if (fit == RTCVideoViewObjectFitCover) {
             self.videoView.videoContentMode = UIViewContentModeScaleAspectFill;
         } else {

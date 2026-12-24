@@ -6,7 +6,8 @@ import MessageEvent from './MessageEvent';
 import RTCDataChannelEvent from './RTCDataChannelEvent';
 import { EventTarget, getEventAttributeValue, setEventAttributeValue } from './vendor/event-target-shim';
 
-const { WebRTCModule } = NativeModules;
+// React Native Windows без моста отдаёт модули через TurboModuleRegistry
+const WebRTCModule = NativeModules.WebRTCModule ?? require('react-native').TurboModuleRegistry.get('WebRTCModule');
 
 type RTCDataChannelState = 'connecting' | 'open' | 'closing' | 'closed';
 

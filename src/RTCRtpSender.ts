@@ -4,7 +4,8 @@ import MediaStreamTrack from './MediaStreamTrack';
 import RTCRtpCapabilities from './RTCRtpCapabilities';
 import RTCRtpSendParameters, { RTCRtpSendParametersInit } from './RTCRtpSendParameters';
 
-const { WebRTCModule } = NativeModules;
+// React Native Windows без моста отдаёт модули через TurboModuleRegistry
+const WebRTCModule = NativeModules.WebRTCModule ?? require('react-native').TurboModuleRegistry.get('WebRTCModule');
 
 
 export default class RTCRtpSender {

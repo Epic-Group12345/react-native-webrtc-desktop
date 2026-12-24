@@ -7,7 +7,8 @@ import { deepClone, normalizeConstraints } from './RTCUtil';
 import { Event, EventTarget, getEventAttributeValue, setEventAttributeValue } from './vendor/event-target-shim';
 
 const log = new Logger('pc');
-const { WebRTCModule } = NativeModules;
+// React Native Windows без моста отдаёт модули через TurboModuleRegistry
+const WebRTCModule = NativeModules.WebRTCModule ?? require('react-native').TurboModuleRegistry.get('WebRTCModule');
 
 
 type MediaStreamTrackState = 'live' | 'ended';

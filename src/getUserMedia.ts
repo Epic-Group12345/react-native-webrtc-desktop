@@ -8,7 +8,8 @@ import MediaStreamError from './MediaStreamError';
 import permissions from './Permissions';
 import * as RTCUtil from './RTCUtil';
 
-const { WebRTCModule } = NativeModules;
+// React Native Windows без моста отдаёт модули через TurboModuleRegistry
+const WebRTCModule = NativeModules.WebRTCModule ?? require('react-native').TurboModuleRegistry.get('WebRTCModule');
 
 export interface Constraints {
     audio?: boolean | MediaTrackConstraints;

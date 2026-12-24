@@ -1,3 +1,29 @@
+#include <TargetConditionals.h>
+#if TARGET_OS_OSX
+#import <AppKit/AppKit.h>
+#import <WebRTC/RTCVideoTrack.h>
+
+#import "RTCVideoViewManager.h"
+
+// macOS: картинки в картинке нет, контроллер ничего не делает
+@interface PIPController : NSObject
+
+@property(nonatomic, weak) NSView *sourceView;
+@property(nonatomic, strong) RTCVideoTrack *videoTrack;
+
+@property(nonatomic, assign) BOOL startAutomatically;
+@property(nonatomic, assign) BOOL stopAutomatically;
+@property(nonatomic, assign) CGSize preferredSize;
+
+- (instancetype)initWithSourceView:(NSView *)sourceView;
+- (void)togglePIP;
+- (void)startPIP;
+- (void)stopPIP;
+- (void)insertFallbackView:(NSView *)subview;
+- (void)setObjectFit:(RTCVideoViewObjectFit)fit;
+
+@end
+#else
 #import <AVKit/AVKit.h>
 #import <UIKit/UIKit.h>
 #import <WebRTC/RTCVideoTrack.h>
@@ -22,3 +48,4 @@ API_AVAILABLE(ios(15.0))
 - (void)setObjectFit:(RTCVideoViewObjectFit)fit;
 
 @end
+#endif

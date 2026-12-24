@@ -1,5 +1,6 @@
 import { NativeModules, Platform } from 'react-native';
-const { WebRTCModule } = NativeModules;
+// React Native Windows без моста отдаёт модули через TurboModuleRegistry
+const WebRTCModule = NativeModules.WebRTCModule ?? require('react-native').TurboModuleRegistry.get('WebRTCModule');
 
 if (WebRTCModule === null) {
     throw new Error(`WebRTC native module not found.\n${Platform.OS === 'ios' ?

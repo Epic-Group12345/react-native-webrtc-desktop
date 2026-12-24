@@ -1,3 +1,33 @@
+#include <TargetConditionals.h>
+#if TARGET_OS_OSX
+#import "PIPController.h"
+
+@implementation PIPController
+
+- (instancetype)initWithSourceView:(NSView *)sourceView {
+    if (self = [super init]) {
+        _sourceView = sourceView;
+    }
+    return self;
+}
+
+- (void)togglePIP {
+}
+
+- (void)startPIP {
+}
+
+- (void)stopPIP {
+}
+
+- (void)insertFallbackView:(NSView *)subview {
+}
+
+- (void)setObjectFit:(RTCVideoViewObjectFit)fit {
+}
+
+@end
+#else
 #import "PIPController.h"
 #import <AVKit/AVKit.h>
 #import "SampleBufferVideoCallView.h"
@@ -232,3 +262,4 @@
 }
 
 @end
+#endif

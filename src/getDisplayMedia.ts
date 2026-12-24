@@ -4,7 +4,8 @@ import { NativeModules } from 'react-native';
 import MediaStream from './MediaStream';
 import MediaStreamError from './MediaStreamError';
 
-const { WebRTCModule } = NativeModules;
+// React Native Windows без моста отдаёт модули через TurboModuleRegistry
+const WebRTCModule = NativeModules.WebRTCModule ?? require('react-native').TurboModuleRegistry.get('WebRTCModule');
 
 export interface Constraints {
     android?: {

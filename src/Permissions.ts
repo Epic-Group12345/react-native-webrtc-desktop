@@ -1,7 +1,8 @@
 
 import { NativeModules, Permission, PermissionsAndroid, Platform } from 'react-native';
 
-const { WebRTCModule } = NativeModules;
+// React Native Windows без моста отдаёт модули через TurboModuleRegistry
+const WebRTCModule = NativeModules.WebRTCModule ?? require('react-native').TurboModuleRegistry.get('WebRTCModule');
 
 /**
  * Type declaration for a permissions descriptor.
@@ -94,7 +95,7 @@ class Permissions {
                     () => resolve(this.RESULT.PROMPT)
                 );
             });
-        } else if (Platform.OS === 'ios' || Platform.OS === 'macos') {
+        } else if (Platform.OS === 'ios' || Platform.OS === 'macos' || Platform.OS === 'windows') {
             return WebRTCModule.checkPermission(permissionDesc.name);
         } else {
             return Promise.reject(new TypeError('Unsupported platform.'));
@@ -122,7 +123,7 @@ class Permissions {
             this._lastReq = this._lastReq.then(requestPermission, requestPermission);
 
             return this._lastReq;
-        } else if (Platform.OS === 'ios' || Platform.OS === 'macos') {
+        } else if (Platform.OS === 'ios' || Platform.OS === 'macos' || Platform.OS === 'windows') {
             return WebRTCModule.requestPermission(permissionDesc.name);
         } else {
             return Promise.reject(new TypeError('Unsupported platform.'));

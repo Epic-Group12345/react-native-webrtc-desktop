@@ -2,7 +2,8 @@ import { NativeModules, NativeEventEmitter, EmitterSubscription } from 'react-na
 // @ts-ignore
 import EventEmitter from 'react-native/Libraries/vendor/emitter/EventEmitter';
 
-const { WebRTCModule } = NativeModules;
+// React Native Windows без моста отдаёт модули через TurboModuleRegistry
+const WebRTCModule = NativeModules.WebRTCModule ?? require('react-native').TurboModuleRegistry.get('WebRTCModule');
 
 // This emitter is going to be used to listen to all the native events (once) and then
 // re-emit them on a JS-only emitter.

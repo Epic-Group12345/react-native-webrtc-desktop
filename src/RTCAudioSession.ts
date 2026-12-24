@@ -1,6 +1,7 @@
 import { NativeModules, Platform } from 'react-native';
 
-const { WebRTCModule } = NativeModules;
+// React Native Windows без моста отдаёт модули через TurboModuleRegistry
+const WebRTCModule = NativeModules.WebRTCModule ?? require('react-native').TurboModuleRegistry.get('WebRTCModule');
 
 export default class RTCAudioSession {
     /**

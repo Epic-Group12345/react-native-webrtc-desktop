@@ -1,3 +1,5 @@
+#include <TargetConditionals.h>
+#if !TARGET_OS_OSX
 //
 //  I420Converter.m
 //  VideoSampleCaptureRender
@@ -162,3 +164,4 @@
 }
 
 @end
+#endif

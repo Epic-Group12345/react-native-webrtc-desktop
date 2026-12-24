@@ -1,3 +1,5 @@
+#include <TargetConditionals.h>
+#if !TARGET_OS_OSX
 //
 //  I420Converter.h
 //  VideoSampleCaptureRender
@@ -20,3 +22,4 @@
 - (void)createPixelBufferPoolWithWidth:(size_t)width height:(size_t)height;
 
 @end
+#endif
