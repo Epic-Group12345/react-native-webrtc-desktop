@@ -9,8 +9,8 @@
   (в клоне remote называется `upstream`, чтобы случайно не запушить в чужой репозиторий)
 - Тег upstream: `124.0.8` (`package.json`: `"version": "124.0.8"`)
 - Коммит upstream: `b9b5ded6c5c0282f5e2d4107b9b740a6c8ca09d4` (`release: 124.0.8`)
-- Ветка форка: `tugen`
-- Тег форка: `v124.0.8-tugen.1`
+- Ветка форка: `tugen-desktop`
+- Тег форка: `v124.0.8-tugen-desktop.1`
 - Исходный патч (patch-package): `bak/tugen.launcher/patches/react-native-webrtc+124.0.8.patch`
   в репозитории `tugen.launcher`; в upstream-тег он применён с `-p3` (пути в патче идут от
   `node_modules/react-native-webrtc/...`). Изменения перенесены в корень репозитория.
@@ -65,8 +65,8 @@
 
 ```bash
 git remote add origin <URL-вашего-форка>
-git push -u origin tugen
-git push origin v124.0.8-tugen.1
+git push -u origin tugen-desktop
+git push origin v124.0.8-tugen-desktop.1
 ```
 
 ## Как перебазировать на новый upstream
@@ -79,9 +79,9 @@ git push origin v124.0.8-tugen.1
    ```bash
    git show 124.0.9:package.json | grep '"version"'
    ```
-3. Перебазировать ветку `tugen` (коммит с патчем) на новый тег:
+3. Перебазировать ветку `tugen-desktop` (коммит с патчем) на новый тег:
    ```bash
-   git checkout tugen
+   git checkout tugen-desktop
    git rebase 124.0.9
    ```
    При конфликтах в `ios/RCTWebRTC/*` и `src/*` разбирать вручную, сохраняя суть изменений
@@ -90,7 +90,7 @@ git push origin v124.0.8-tugen.1
    `bak/tugen.launcher/patches/react-native-webrtc+<версия>.patch`.
 4. Поставить новый тег, например:
    ```bash
-   git tag v124.0.9-tugen.1
+   git tag v124.0.9-tugen-desktop.1
    ```
-5. Обновить этот `TUGEN.md` (версия, коммит upstream, список изменений) и запушить `tugen` и
+5. Обновить этот `TUGEN.md` (версия, коммит upstream, список изменений) и запушить `tugen-desktop` и
    тег в свой `origin`.
